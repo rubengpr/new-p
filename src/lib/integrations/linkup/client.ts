@@ -31,7 +31,7 @@ export async function searchOfficialWeather(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        q: `Busca la previsión oficial de lluvia y las alertas meteorológicas vigentes para ${location}. Devuelve sólo información publicada por organismos oficiales.`,
+        q: `Find the official rain forecast and current weather alerts for ${location}. Return only information published by official agencies.`,
         depth: 'standard',
         outputType: 'searchResults',
         includeDomains: OFFICIAL_WEATHER_DOMAINS,

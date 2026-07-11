@@ -11,27 +11,13 @@
   "Auth": {
     "brand": "Legends",
     "sharedFarmNotice": "Decisions de reg clares per a una explotació compartida de demostració.",
-    "fields": {
-      "name": "Nom",
-      "namePlaceholder": "El teu nom",
-      "email": "Correu electrònic",
-      "emailPlaceholder": "tecnic@exemple.com",
-      "password": "Contrasenya",
-      "passwordPlaceholder": "Mínim 8 caràcters"
-    },
     "login": {
-      "title": "Accedeix a la teva explotació",
-      "description": "Consulta les parcel·les i continua les teves anàlisis de reg.",
-      "submit": "Entrar",
-      "alternateLabel": "Encara no tens compte?",
-      "alternateAction": "Crear compte"
-    },
-    "signup": {
-      "title": "Crea el teu compte de tècnic",
-      "description": "En registrar-te accediràs a l'explotació compartida de demostració.",
-      "submit": "Crear compte i continuar",
-      "alternateLabel": "Ja tens compte?",
-      "alternateAction": "Iniciar sessió"
+      "title": "Entra a la demo",
+      "description": "Utilitza el compte preparat per explorar la finca i executar una anàlisi de reg.",
+      "accountLabel": "Compte de demostració",
+      "submit": "Entrar com a tècnic de demo",
+      "pending": "Entrant…",
+      "error": "No s'ha pogut iniciar la demo. Torna-ho a provar d'aquí a uns instants."
     }
   },
   "Dashboard": {

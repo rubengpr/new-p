@@ -5,8 +5,8 @@ export function isUuid(value: unknown): value is string {
   return typeof value === 'string' && UUID_PATTERN.test(value)
 }
 
-export function isLocale(value: unknown): value is 'es' | 'ca' {
-  return value === 'es' || value === 'ca'
+export function isLocale(value: unknown): value is 'en' {
+  return value === 'en'
 }
 
 export function isNonEmptyString(

@@ -2,7 +2,7 @@
 
 ## Objetivo de la demo
 
-Construir en tres horas una aplicación web desplegada donde cualquier jurado pueda registrarse como técnico agrícola, entrar automáticamente en una explotación común y pedir:
+Construir en tres horas una aplicación web desplegada donde cualquier jurado pueda entrar con un clic mediante una cuenta técnica compartida, acceder a una explotación común y pedir:
 
 > Analiza las parcelas y resuelve los problemas de riego de hoy.
 
@@ -16,7 +16,7 @@ La aplicación no intenta gestionar una explotación completa. Solo completa un 
 
 ## Alcance obligatorio
 
-1. Registro sencillo mediante email.
+1. Acceso con un clic mediante la cuenta de demostración precargada `almond@hack.com`.
 2. Todos los usuarios acceden a la misma explotación de demostración.
 3. La explotación contiene entre tres y cinco parcelas con datos diferentes.
 4. El técnico puede analizar toda la explotación o una parcela concreta.
@@ -201,11 +201,11 @@ No se debe ejecutar siempre una cadena fija.
 
 ## Pantallas
 
-### Registro
+### Acceso a la demo
 
-- Nombre y email.
+- Cuenta de demostración visible, sin formulario de registro.
 - Texto explícito: se accederá a una explotación compartida de demostración.
-- Entrada directa al dashboard después del registro.
+- Entrada directa al dashboard después de pulsar el botón de acceso.
 
 ### Dashboard
 
@@ -274,7 +274,7 @@ La evaluación se ejecutará automáticamente y una versión no se considerará 
 
 ## Guion de demo
 
-1. El jurado crea una cuenta con su email.
+1. El jurado entra con un clic mediante la cuenta de demostración.
 2. Ve inmediatamente la explotación compartida.
 3. Pide: `Analiza todas las parcelas y resuelve el riego de hoy`.
 4. El manager crea el plan en vivo.
@@ -296,7 +296,7 @@ La evaluación se ejecutará automáticamente y una versión no se considerará 
 
 ### 00:20–01:05 — Flujo de producto
 
-- Registro.
+- Acceso con la cuenta de demostración.
 - Dashboard de parcelas.
 - Creación de una ejecución.
 - Reglas de decisión y almacenamiento de actuaciones.
@@ -325,10 +325,10 @@ La evaluación se ejecutará automáticamente y una versión no se considerará 
 ### 02:40–03:00 — Ensayo y pruebas
 
 - Ejecutar al menos tres análisis nuevos.
-- Probar registro con email distinto.
+- Probar el acceso con un clic desde una sesión nueva.
 - Confirmar trazas y mensajes recibidos.
 - Guardar evidencias para la evaluación.
 
 ## Criterio de finalización
 
-El prototipo está terminado cuando un usuario nuevo puede registrarse, ejecutar un análisis sin ayuda, recibir un email real, abrir la traza de todos los agentes y comprobar que un caso anómalo se escaló correctamente.
+El prototipo está terminado cuando un jurado puede entrar con la cuenta de demostración, ejecutar un análisis sin ayuda, recibir un email real, abrir la traza de todos los agentes y comprobar que un caso anómalo se escaló correctamente.

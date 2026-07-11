@@ -6,16 +6,16 @@ import { buildNotificationEmail } from '@/lib/integrations/resend/report'
 
 const report: ExecutionReport = {
   runId: '00000000-0000-4000-8000-000000000001',
-  finalDecision: 'escalar',
+  finalDecision: 'Escalate',
   location: 'Lleida',
   actions: [
     {
-      parcel: 'Parcela <Oeste>',
-      decision: 'escalar',
+      parcel: 'West Parcel <Sensor>',
+      decision: 'Escalate',
       confidence: 0.99,
-      explanation: 'Cambio anómalo del sensor.',
-      nextStep: 'Inspeccionar el sensor.',
-      evidence: [{ title: 'Sensor', value: 'Cambio de 29 puntos' }],
+      explanation: 'Anomalous sensor change.',
+      nextStep: 'Inspect the sensor.',
+      evidence: [{ title: 'Sensor', value: '29-point change' }],
       moisture: 0,
       minimumMoisture: 25,
       forecastRainMm: 0,
@@ -28,23 +28,23 @@ describe('integration content', () => {
   it('builds a dynamic briefing with evidence, next step and escalation', () => {
     const briefing = buildAudioBriefing(report)
     expect(briefing).toContain(report.runId)
-    expect(briefing).toContain('Cambio de 29 puntos')
-    expect(briefing).toContain('Inspeccionar el sensor')
-    expect(briefing).toContain('revisión humana')
+    expect(briefing).toContain('29-point change')
+    expect(briefing).toContain('Inspect the sensor')
+    expect(briefing).toContain('human review')
   })
 
   it('renders every required email field and escapes HTML', () => {
     const email = buildNotificationEmail(
       report,
-      'https://almond.test/es/runs/1',
+      'https://almond.test/en/runs/1',
     )
-    expect(email.text).toContain('Parcela: Parcela <Oeste>')
-    expect(email.text).toContain('Decisión: escalar')
-    expect(email.text).toContain('Evidencia:')
-    expect(email.text).toContain('Explicación:')
-    expect(email.text).toContain('Siguiente paso:')
-    expect(email.html).toContain('Parcela &lt;Oeste&gt;')
-    expect(email.html).not.toContain('<h2>Parcela <Oeste></h2>')
+    expect(email.text).toContain('Parcel: West Parcel <Sensor>')
+    expect(email.text).toContain('Decision: Escalate')
+    expect(email.text).toContain('Evidence:')
+    expect(email.text).toContain('Explanation:')
+    expect(email.text).toContain('Next step:')
+    expect(email.html).toContain('West Parcel &lt;Sensor&gt;')
+    expect(email.html).not.toContain('<h2>West Parcel <Sensor></h2>')
   })
 
   it('keeps only complete evidence from official domains', () => {
@@ -53,12 +53,12 @@ describe('integration content', () => {
         {
           name: 'AEMET',
           url: 'https://www.aemet.es/es/eltiempo/prediccion',
-          content: 'Previsión oficial.',
+          content: 'Official forecast.',
         },
         {
           name: 'Blog',
           url: 'https://example.com/weather',
-          content: 'No oficial.',
+          content: 'Unofficial source.',
         },
       ],
     })
@@ -66,7 +66,7 @@ describe('integration content', () => {
       {
         title: 'AEMET',
         url: 'https://www.aemet.es/es/eltiempo/prediccion',
-        snippet: 'Previsión oficial.',
+        snippet: 'Official forecast.',
       },
     ])
   })

@@ -57,10 +57,21 @@ function numberOrNull(value: unknown): number | null {
   return null
 }
 
+function decisionLabel(value: string): string {
+  const labels: Record<string, string> = {
+    regar: 'Irrigate',
+    esperar: 'Wait',
+    no_regar: 'Do not irrigate',
+    escalar: 'Escalate',
+  }
+
+  return labels[value] ?? value
+}
+
 function normalizeEvidence(value: unknown): ReportEvidence[] {
   return records(value)
     .map((item) => ({
-      title: text(item.title, text(item.label, text(item.code, 'Evidencia'))),
+      title: text(item.title, text(item.label, text(item.code, 'Evidence'))),
       value: text(item.value, text(item.snippet, text(item.content))),
       source: text(item.source, text(item.url)) || undefined,
     }))
@@ -110,18 +121,18 @@ export async function loadExecutionReport(
       return output && text(output.parcelId) === parcelId
     })
     const output = specialist ? relation(specialist.output) : null
-    const decision = text(action.type, text(output?.decision, 'escalar'))
+    const rawDecision = text(action.type, text(output?.decision, 'escalar'))
     const scheduledFor = text(action.scheduled_for)
     const nextStep = text(
       output?.nextStep,
       scheduledFor
-        ? `Revisar de nuevo la parcela el ${scheduledFor}.`
-        : 'Revisar la recomendación y confirmar el siguiente control en campo.',
+        ? `Review the parcel again on ${scheduledFor}.`
+        : 'Review the recommendation and confirm the next field check.',
     )
 
     return {
-      parcel: text(parcel?.name, 'Parcela'),
-      decision,
+      parcel: text(parcel?.name, 'Parcel'),
+      decision: decisionLabel(rawDecision),
       confidence: numberOrNull(action.confidence),
       explanation: text(action.explanation, text(output?.explanation)),
       nextStep,
@@ -129,7 +140,7 @@ export async function loadExecutionReport(
       moisture: numberOrNull(parcel?.moisture),
       minimumMoisture: numberOrNull(parcel?.minimum_moisture),
       forecastRainMm: numberOrNull(parcel?.forecast_rain_mm),
-      escalated: decision === 'escalar',
+      escalated: rawDecision === 'escalar',
     }
   })
 
@@ -137,8 +148,8 @@ export async function loadExecutionReport(
 
   return {
     runId: text(data.id, runId),
-    finalDecision: text(data.final_decision, 'escalar'),
-    location: text(relation(data.farms)?.location, 'Explotación Almond'),
+    finalDecision: decisionLabel(text(data.final_decision, 'escalar')),
+    location: text(relation(data.farms)?.location, 'Almond Farm'),
     actions,
   }
 }

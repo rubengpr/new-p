@@ -11,27 +11,13 @@
   "Auth": {
     "brand": "Legends",
     "sharedFarmNotice": "Decisiones de riego claras para una explotación compartida de demostración.",
-    "fields": {
-      "name": "Nombre",
-      "namePlaceholder": "Tu nombre",
-      "email": "Email",
-      "emailPlaceholder": "tecnico@ejemplo.com",
-      "password": "Contraseña",
-      "passwordPlaceholder": "Mínimo 8 caracteres"
-    },
     "login": {
-      "title": "Accede a tu explotación",
-      "description": "Consulta las parcelas y continúa tus análisis de riego.",
-      "submit": "Entrar",
-      "alternateLabel": "¿Todavía no tienes cuenta?",
-      "alternateAction": "Crear cuenta"
-    },
-    "signup": {
-      "title": "Crea tu cuenta de técnico",
-      "description": "Al registrarte accederás a la explotación compartida de demostración.",
-      "submit": "Crear cuenta y continuar",
-      "alternateLabel": "¿Ya tienes cuenta?",
-      "alternateAction": "Iniciar sesión"
+      "title": "Entra en la demo",
+      "description": "Usa la cuenta preparada para explorar la finca y ejecutar un análisis de riego.",
+      "accountLabel": "Cuenta de demostración",
+      "submit": "Entrar como técnico de demo",
+      "pending": "Entrando…",
+      "error": "No se ha podido iniciar la demo. Inténtalo de nuevo en unos instantes."
     }
   },
   "Dashboard": {

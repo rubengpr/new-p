@@ -1,15 +1,11 @@
 import type { ReactNode } from 'react'
 import { Sprout } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
 
 type AuthCardProps = {
   brand: string
   title: string
   description: string
   notice: string
-  alternateLabel: string
-  alternateAction: string
-  alternateHref: '/login' | '/signup'
   children: ReactNode
 }
 
@@ -18,9 +14,6 @@ export function AuthCard({
   title,
   description,
   notice,
-  alternateLabel,
-  alternateAction,
-  alternateHref,
   children,
 }: AuthCardProps) {
   return (
@@ -52,15 +45,6 @@ export function AuthCard({
           </h1>
           <p className="mt-3 leading-7 text-slate-600">{description}</p>
           <div className="mt-8">{children}</div>
-          <p className="mt-7 text-sm text-slate-600">
-            {alternateLabel}{' '}
-            <Link
-              href={alternateHref}
-              className="font-semibold text-emerald-700 hover:text-emerald-800"
-            >
-              {alternateAction}
-            </Link>
-          </p>
         </div>
       </section>
     </main>

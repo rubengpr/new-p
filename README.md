@@ -15,7 +15,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-La aplicación estará disponible en `http://localhost:3000/es` y `http://localhost:3000/ca`. El endpoint de salud es `GET /api/health`.
+The demo is available at `http://localhost:3000/en`. The health endpoint is `GET /api/health`.
 
 ## Comandos
 

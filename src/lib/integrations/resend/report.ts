@@ -14,13 +14,13 @@ function escapeHtml(value: string): string {
 
 function formatEvidence(action: ReportAction): string {
   const measured = [
-    action.moisture === null ? null : `Humedad actual: ${action.moisture}%`,
+    action.moisture === null ? null : `Current moisture: ${action.moisture}%`,
     action.minimumMoisture === null
       ? null
-      : `Umbral mínimo: ${action.minimumMoisture}%`,
+      : `Minimum threshold: ${action.minimumMoisture}%`,
     action.forecastRainMm === null
       ? null
-      : `Lluvia prevista: ${action.forecastRainMm} mm`,
+      : `Forecast rain: ${action.forecastRainMm} mm`,
   ].filter((item): item is string => Boolean(item))
   const external = action.evidence.map((item) =>
     item.source
@@ -29,7 +29,7 @@ function formatEvidence(action: ReportAction): string {
   )
   return (
     [...measured, ...external].join('\n') ||
-    'Evidencia registrada en la traza privada.'
+    'Evidence recorded in the private trace.'
   )
 }
 
@@ -37,37 +37,37 @@ export function buildNotificationEmail(
   report: ExecutionReport,
   traceUrl: string,
 ): { subject: string; text: string; html: string } {
-  const subject = `Informe de riego — ${report.actions.map((item) => item.parcel).join(', ')}`
+  const subject = `Irrigation report — ${report.actions.map((item) => item.parcel).join(', ')}`
   const sections = report.actions.map((action) => {
     const confidence =
       action.confidence === null
-        ? 'No disponible'
+        ? 'Not available'
         : `${Math.round(action.confidence * 100)}%`
     return [
-      `Parcela: ${action.parcel}`,
-      `Decisión: ${action.decision}`,
-      `Confianza: ${confidence}`,
-      `Evidencia:\n${formatEvidence(action)}`,
-      `Explicación: ${action.explanation}`,
-      `Siguiente paso: ${action.nextStep}`,
+      `Parcel: ${action.parcel}`,
+      `Decision: ${action.decision}`,
+      `Confidence: ${confidence}`,
+      `Evidence:\n${formatEvidence(action)}`,
+      `Explanation: ${action.explanation}`,
+      `Next step: ${action.nextStep}`,
     ].join('\n')
   })
   const text = [
-    'Almond ha registrado recomendaciones; no ha activado válvulas ni maquinaria.',
+    'Almond has recorded recommendations; it has not activated valves or machinery.',
     ...sections,
-    `Traza privada: ${traceUrl}`,
+    `Private trace: ${traceUrl}`,
   ].join('\n\n')
 
   return {
     subject,
     text,
-    html: `<p>Almond ha registrado recomendaciones; no ha activado válvulas ni maquinaria.</p>${report.actions
+    html: `<p>Almond has recorded recommendations; it has not activated valves or machinery.</p>${report.actions
       .map(
         (action) =>
-          `<section><h2>${escapeHtml(action.parcel)}</h2><p><strong>Decisión:</strong> ${escapeHtml(action.decision)}</p><p><strong>Evidencia:</strong></p><pre>${escapeHtml(formatEvidence(action))}</pre><p><strong>Explicación:</strong> ${escapeHtml(action.explanation)}</p><p><strong>Siguiente paso:</strong> ${escapeHtml(action.nextStep)}</p></section>`,
+          `<section><h2>${escapeHtml(action.parcel)}</h2><p><strong>Decision:</strong> ${escapeHtml(action.decision)}</p><p><strong>Evidence:</strong></p><pre>${escapeHtml(formatEvidence(action))}</pre><p><strong>Explanation:</strong> ${escapeHtml(action.explanation)}</p><p><strong>Next step:</strong> ${escapeHtml(action.nextStep)}</p></section>`,
       )
       .join(
         '',
-      )}<p><a href="${escapeHtml(traceUrl)}">Abrir traza privada</a></p>`,
+      )}<p><a href="${escapeHtml(traceUrl)}">Open private trace</a></p>`,
   }
 }

@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     }
     const runId = 'runId' in body ? body.runId : undefined
     const locale =
-      'locale' in body && isLocale(body.locale) ? body.locale : 'es'
+      'locale' in body && isLocale(body.locale) ? body.locale : 'en'
     if (!isUuid(runId)) {
       return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
     }

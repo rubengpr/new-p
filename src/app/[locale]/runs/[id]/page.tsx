@@ -4,6 +4,7 @@ import { AppHeader } from '@/components/layout/app-header'
 import { PageShell } from '@/components/layout/page-shell'
 import { RunStepCard } from '@/components/runs/run-step-card'
 import type { Locale } from '@/i18n/routing'
+import { requireUser } from '@/lib/auth/require-user'
 
 type RunPageProps = {
   params: Promise<{ locale: Locale; id: string }>
@@ -20,6 +21,7 @@ const steps = [
 export default async function RunPage({ params }: RunPageProps) {
   const { locale } = await params
   setRequestLocale(locale)
+  await requireUser(locale)
   const t = await getTranslations('RunDetail')
 
   return (
@@ -51,7 +53,7 @@ export default async function RunPage({ params }: RunPageProps) {
             <p className="mt-4 text-sm text-slate-500">
               {t('summary.totalCost')}
             </p>
-            <p className="mt-1 font-semibold text-slate-950">0.018 €</p>
+            <p className="mt-1 font-semibold text-slate-950">€0.018</p>
           </div>
         </section>
 

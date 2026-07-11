@@ -5,6 +5,7 @@ import { PageShell } from '@/components/layout/page-shell'
 import { ParcelCard } from '@/components/parcels/parcel-card'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
+import { requireUser } from '@/lib/auth/require-user'
 
 type DashboardPageProps = {
   params: Promise<{ locale: Locale }>
@@ -20,6 +21,7 @@ const parcels = [
 export default async function DashboardPage({ params }: DashboardPageProps) {
   const { locale } = await params
   setRequestLocale(locale)
+  await requireUser(locale)
   const t = await getTranslations('Dashboard')
 
   return (
