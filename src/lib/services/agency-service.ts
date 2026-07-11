@@ -94,7 +94,7 @@ export class AgencyService {
     }
 
     const startedAt = this.clock.now()
-    const runId = this.ids.create()
+    let runId = this.ids.create()
     const plan = this.manager.plan(input.request)
     const managerStepId = plan.steps[0].id
     let run: AgencyRun = {
@@ -112,7 +112,8 @@ export class AgencyService {
       latencyMs: null,
       estimatedCost: 0,
     }
-    await this.persistence.createRun(run)
+    runId = await this.persistence.createRun(run)
+    run = { ...run, id: runId }
 
     const steps: TraceStep[] = [
       {

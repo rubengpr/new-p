@@ -207,7 +207,11 @@ export class OperationsAgent {
       try {
         results.push(await this.notifier.send(message))
       } catch {
-        results.push({ notificationId: message.id, status: 'failed' })
+        results.push({
+          notificationId: message.id,
+          parcelId: message.parcelId,
+          status: 'failed',
+        })
       }
     }
 

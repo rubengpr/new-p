@@ -39,6 +39,7 @@ export default async function SignupPage({ params }: SignupPageProps) {
           emailInvalid: t('validation.emailInvalid'),
           passwordRequired: t('validation.passwordRequired'),
           passwordLength: t('validation.passwordLength'),
+          verificationRequired: t('validation.verificationRequired'),
           generic: t('validation.generic'),
         }}
       />

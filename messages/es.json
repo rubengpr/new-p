@@ -34,6 +34,7 @@
       "emailInvalid": "Introduce un email válido.",
       "passwordRequired": "Introduce tu contraseña.",
       "passwordLength": "La contraseña debe tener al menos 8 caracteres.",
+      "verificationRequired": "Completa la verificación de seguridad.",
       "generic": "No hemos podido completar el acceso. Revisa los datos e inténtalo de nuevo."
     },
     "login": {
@@ -81,6 +82,12 @@
       "rain": "Lluvia prevista",
       "lastReading": "Última lectura",
       "readingAge": "Hace 10 min",
+      "status": {
+        "deficit": "Déficit",
+        "rain": "Lluvia próxima",
+        "healthy": "Saludable",
+        "sensor": "Revisar sensor"
+      },
       "items": {
         "north": {
           "name": "Parcela Norte",
@@ -109,7 +116,14 @@
       "description": "Recomendaciones registradas por la agencia.",
       "itemTitle": "Análisis completo de la explotación",
       "itemMeta": "Completado · 4 parcelas · hace 18 min",
-      "itemStatus": "3 decisiones · 1 escalado"
+      "itemStatus": "3 decisiones · 1 escalado",
+      "empty": "Todavía no hay ejecuciones registradas.",
+      "status": {
+        "pending": "Pendiente",
+        "running": "En ejecución",
+        "completed": "Completada",
+        "failed": "Con incidencias"
+      }
     }
   },
   "RunDetail": {
@@ -119,6 +133,13 @@
     "summary": {
       "statusLabel": "Ejecución completada",
       "status": "3 recomendaciones y 1 escalado",
+      "statusCount": "{actions} recomendaciones · {escalated} escalados",
+      "statuses": {
+        "pending": "Ejecución pendiente",
+        "running": "Ejecución en curso",
+        "completed": "Ejecución completada",
+        "failed": "Ejecución con incidencias"
+      },
       "result": "La agencia registró las decisiones y comunicó las parcelas que necesitan atención. No se activó maquinaria.",
       "totalDuration": "Duración total",
       "totalCost": "Coste estimado"
@@ -129,7 +150,14 @@
       "duration": "Latencia",
       "cost": "Coste",
       "evidence": "Evidencia",
-      "completed": "Completado"
+      "completed": "Completado",
+      "recorded": "Paso ejecutado y registrado en la traza.",
+      "statuses": {
+        "pending": "Pendiente",
+        "running": "En ejecución",
+        "completed": "Completado",
+        "failed": "Fallido"
+      }
     },
     "steps": {
       "manager": {
@@ -193,6 +221,8 @@
       "description": "Resultado, explicación y siguiente paso de cada parcela.",
       "confidence": "Confianza",
       "nextStep": "Siguiente paso",
+      "parcel": "Parcela",
+      "defaultNext": "Revisar la recomendación registrada.",
       "labels": {
         "regar": "Regar",
         "esperar": "Esperar",
@@ -220,19 +250,23 @@
       "title": "Informe enviado",
       "description": "Incluye parcelas, evidencias, decisiones y siguientes pasos.",
       "status": "Email enviado",
+      "pending": "Email pendiente",
       "recipient": "Enviado al email de la cuenta"
     },
     "audio": {
       "play": "Escuchar informe",
       "playing": "Reproduciendo informe",
       "stop": "Detener informe",
-      "unsupported": "La reproducción de voz no está disponible en este navegador."
+      "unsupported": "No se ha podido generar el informe de voz."
     }
   },
   "Evaluations": {
     "eyebrow": "Calidad de la agencia",
     "title": "Evaluaciones",
     "description": "Comprueba que las reglas críticas siguen produciendo el resultado esperado.",
+    "run": "Ejecutar evaluaciones",
+    "running": "Evaluando…",
+    "error": "No se han podido ejecutar las evaluaciones.",
     "summary": {
       "passed": "Casos aprobados",
       "success": "Porcentaje de éxito",

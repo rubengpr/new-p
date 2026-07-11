@@ -1,44 +1,64 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Headphones, Square } from 'lucide-react'
 
 type AudioReportButtonProps = {
-  report: string
+  runId: string
   playLabel: string
   playingLabel: string
   stopLabel: string
   unsupportedLabel: string
-  locale: string
 }
 
 export function AudioReportButton({
-  report,
+  runId,
   playLabel,
   playingLabel,
   stopLabel,
   unsupportedLabel,
-  locale,
 }: AudioReportButtonProps) {
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const objectUrlRef = useRef<string | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [unsupported, setUnsupported] = useState(false)
 
-  function toggle() {
-    if (!('speechSynthesis' in window)) {
-      setUnsupported(true)
-      return
-    }
+  function stop() {
+    audioRef.current?.pause()
+    audioRef.current = null
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
+    objectUrlRef.current = null
+    setIsPlaying(false)
+  }
+
+  async function toggle() {
     if (isPlaying) {
-      window.speechSynthesis.cancel()
-      setIsPlaying(false)
+      stop()
       return
     }
-    const utterance = new SpeechSynthesisUtterance(report)
-    utterance.lang = locale === 'ca' ? 'ca-ES' : 'es-ES'
-    utterance.onend = () => setIsPlaying(false)
-    utterance.onerror = () => setIsPlaying(false)
-    window.speechSynthesis.speak(utterance)
+    setUnsupported(false)
     setIsPlaying(true)
+    try {
+      const response = await fetch('/api/audio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ runId }),
+      })
+      if (!response.ok) throw new Error('Audio unavailable')
+      const objectUrl = URL.createObjectURL(await response.blob())
+      objectUrlRef.current = objectUrl
+      const audio = new Audio(objectUrl)
+      audioRef.current = audio
+      audio.onended = stop
+      audio.onerror = () => {
+        setUnsupported(true)
+        stop()
+      }
+      await audio.play()
+    } catch {
+      setUnsupported(true)
+      stop()
+    }
   }
 
   return (

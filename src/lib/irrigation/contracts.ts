@@ -23,7 +23,7 @@ export type OperationsCompletion = {
 
 export interface AgencyPersistence {
   loadContext(query: RunContextQuery): Promise<TechnicianContext | null>
-  createRun(run: AgencyRun): Promise<void>
+  createRun(run: AgencyRun): Promise<string>
   /** Must atomically persist the run, all trace steps, actions and pending notifications. */
   commitExecution(execution: ExecutionCommit): Promise<void>
   /** Must atomically finalize the run, operations step and notification/action statuses. */

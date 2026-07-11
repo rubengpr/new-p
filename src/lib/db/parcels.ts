@@ -35,3 +35,23 @@ export async function getParcel(id: string): Promise<Tables<'parcels'>> {
 
   return data
 }
+
+export async function listAuthorizedParcelsByIds(
+  ids: string[],
+): Promise<Tables<'parcels'>[]> {
+  if (ids.length === 0) return []
+  const supabase = await createClient()
+  const { farmId } = await getUserAccess()
+  const { data, error } = await supabase
+    .from('parcels')
+    .select('*')
+    .eq('farm_id', farmId)
+    .in('id', ids)
+    .order('name')
+
+  if (error) {
+    throwDatabaseError('list authorized parcels', error)
+  }
+
+  return data
+}

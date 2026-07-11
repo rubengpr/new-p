@@ -34,6 +34,7 @@
       "emailInvalid": "Introdueix un correu vàlid.",
       "passwordRequired": "Introdueix la contrasenya.",
       "passwordLength": "La contrasenya ha de tenir almenys 8 caràcters.",
+      "verificationRequired": "Completa la verificació de seguretat.",
       "generic": "No hem pogut completar l'accés. Revisa les dades i torna-ho a provar."
     },
     "login": {
@@ -81,6 +82,12 @@
       "rain": "Pluja prevista",
       "lastReading": "Última lectura",
       "readingAge": "Fa 10 min",
+      "status": {
+        "deficit": "Dèficit",
+        "rain": "Pluja pròxima",
+        "healthy": "Saludable",
+        "sensor": "Revisar sensor"
+      },
       "items": {
         "north": {
           "name": "Parcel·la Nord",
@@ -109,7 +116,14 @@
       "description": "Recomanacions registrades per l'agència.",
       "itemTitle": "Anàlisi completa de l'explotació",
       "itemMeta": "Completat · 4 parcel·les · fa 18 min",
-      "itemStatus": "3 decisions · 1 escalat"
+      "itemStatus": "3 decisions · 1 escalat",
+      "empty": "Encara no hi ha execucions registrades.",
+      "status": {
+        "pending": "Pendent",
+        "running": "En execució",
+        "completed": "Completada",
+        "failed": "Amb incidències"
+      }
     }
   },
   "RunDetail": {
@@ -119,6 +133,13 @@
     "summary": {
       "statusLabel": "Execució completada",
       "status": "3 recomanacions i 1 escalat",
+      "statusCount": "{actions} recomanacions · {escalated} escalats",
+      "statuses": {
+        "pending": "Execució pendent",
+        "running": "Execució en curs",
+        "completed": "Execució completada",
+        "failed": "Execució amb incidències"
+      },
       "result": "L'agència va registrar les decisions i va comunicar les parcel·les que necessiten atenció. No es va activar maquinària.",
       "totalDuration": "Durada total",
       "totalCost": "Cost estimat"
@@ -129,7 +150,14 @@
       "duration": "Latència",
       "cost": "Cost",
       "evidence": "Evidència",
-      "completed": "Completat"
+      "completed": "Completat",
+      "recorded": "Pas executat i registrat a la traça.",
+      "statuses": {
+        "pending": "Pendent",
+        "running": "En execució",
+        "completed": "Completat",
+        "failed": "Fallat"
+      }
     },
     "steps": {
       "manager": {
@@ -193,6 +221,8 @@
       "description": "Resultat, explicació i pas següent de cada parcel·la.",
       "confidence": "Confiança",
       "nextStep": "Pas següent",
+      "parcel": "Parcel·la",
+      "defaultNext": "Revisa la recomanació registrada.",
       "labels": {
         "regar": "Regar",
         "esperar": "Esperar",
@@ -220,19 +250,23 @@
       "title": "Informe enviat",
       "description": "Inclou parcel·les, evidències, decisions i passos següents.",
       "status": "Correu enviat",
+      "pending": "Correu pendent",
       "recipient": "Enviat al correu del compte"
     },
     "audio": {
       "play": "Escoltar l'informe",
       "playing": "Reproduint l'informe",
       "stop": "Aturar l'informe",
-      "unsupported": "La reproducció de veu no està disponible en aquest navegador."
+      "unsupported": "No s'ha pogut generar l'informe de veu."
     }
   },
   "Evaluations": {
     "eyebrow": "Qualitat de l'agència",
     "title": "Avaluacions",
     "description": "Comprova que les regles crítiques continuen produint el resultat esperat.",
+    "run": "Executar avaluacions",
+    "running": "Avaluant…",
+    "error": "No s'han pogut executar les avaluacions.",
     "summary": {
       "passed": "Casos aprovats",
       "success": "Percentatge d'èxit",

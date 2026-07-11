@@ -18,9 +18,11 @@ Todas las integraciones usan `fetch` nativo, se ejecutan en servidor y son opcio
 | `TURNSTILE_EXPECTED_HOSTNAME`    | Host permitido en producción                  | Servidor           |
 | `TURNSTILE_EXPECTED_ACTION`      | Acción esperada; por defecto `signup`         | Servidor           |
 
-## Email — `POST /api/notifications`
+## Email — envío automático y `POST /api/notifications`
 
-Body: `{ "runId": "uuid", "locale": "es" }`. La ruta obtiene al usuario con Supabase, comprueba la propiedad de la ejecución mediante RLS y usa exclusivamente `user.email`; no acepta destinatario. El informe contiene parcela, evidencia, decisión, explicación, siguiente paso y enlace privado. Sin Resend configurado devuelve `202` con `sent: false` y no escribe datos sensibles en logs.
+Al completar una ejecución, `AgencyService` encarga automáticamente a Operations Agent el envío de cada recomendación accionable al email autenticado. El destinatario se obtiene en servidor; el cliente nunca puede proporcionarlo. El resultado del envío queda persistido junto con la acción y la traza.
+
+`POST /api/notifications` se conserva como reintento manual con body `{ "runId": "uuid", "locale": "es" }`. La ruta comprueba la propiedad mediante RLS y usa exclusivamente `user.email`. El informe contiene parcela, evidencia, decisión, explicación, siguiente paso y enlace privado. Sin Resend configurado, el diagnóstico se conserva y el envío se marca como fallido sin exponer información sensible.
 
 Demo: completa una ejecución autenticada, llama la ruta con su `runId`, enseña el `200`, el email recibido y el enlace de la traza. En Resend muestra el mismo envío.
 
@@ -40,6 +42,6 @@ Demo: ejecuta un análisis nuevo, llama la ruta con ese `runId`, reproduce el MP
 
 Body: `{ "token": "token-del-widget" }`. El servidor envía el token y la IP a Siteverify, y opcionalmente comprueba hostname y la acción `signup`. El secreto nunca llega al cliente. En desarrollo, la ausencia de secreto permite un bypass explícito (`configured: false`, `bypassed: true`) para no bloquear signup local; en producción devuelve `503`.
 
-La integración del formulario de signup debe bloquear `supabase.auth.signUp(...)` hasta recibir `success: true` de esta ruta. Este repositorio no modifica el frontend por aislamiento de responsabilidades.
+El formulario de signup bloquea `supabase.auth.signUp(...)` hasta recibir `success: true` de esta ruta. En producción, si faltan las claves de Turnstile, el registro queda bloqueado de forma segura.
 
 Demo: configura las claves, envía un token válido y otro inválido, muestra el `200` y el `403`, y abre las métricas de validación de Turnstile.

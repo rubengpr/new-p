@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useCallback, useState, type FormEvent } from 'react'
 import { ArrowRight, LoaderCircle } from 'lucide-react'
 import { useRouter } from '@/i18n/navigation'
-import { signIn, signUp } from '@/lib/api/auth'
+import { ensureAccess, signIn, signUp, verifySignup } from '@/lib/api/auth'
 import { ErrorMessage } from '@/components/ui/error-message'
+import { TurnstileWidget } from '@/components/auth/turnstile-widget'
 
 type AuthFormProps = {
   mode: 'login' | 'signup'
@@ -22,6 +23,7 @@ type AuthFormProps = {
     emailInvalid: string
     passwordRequired: string
     passwordLength: string
+    verificationRequired: string
     generic: string
   }
 }
@@ -44,6 +46,11 @@ export function AuthForm({
   const [errors, setErrors] = useState<FieldErrors>({})
   const [requestError, setRequestError] = useState<string>()
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
+  const handleTurnstileToken = useCallback(
+    (token: string | null) => setTurnstileToken(token),
+    [],
+  )
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -64,11 +71,20 @@ export function AuthForm({
     setErrors(nextErrors)
     setRequestError(undefined)
     if (Object.keys(nextErrors).length) return
+    if (mode === 'signup' && !turnstileToken) {
+      setRequestError(validation.verificationRequired)
+      return
+    }
 
     setIsSubmitting(true)
     try {
-      if (mode === 'signup') await signUp({ name, email, password })
-      else await signIn({ email, password })
+      if (mode === 'signup') {
+        await verifySignup(turnstileToken as string)
+        await signUp({ name, email, password })
+        await ensureAccess(name)
+      } else {
+        await signIn({ email, password })
+      }
       router.push('/dashboard')
       router.refresh()
     } catch {
@@ -131,6 +147,9 @@ export function AuthForm({
           </span>
         ) : null}
       </label>
+      {mode === 'signup' ? (
+        <TurnstileWidget onToken={handleTurnstileToken} />
+      ) : null}
       {requestError ? <ErrorMessage message={requestError} /> : null}
       <button
         type="submit"

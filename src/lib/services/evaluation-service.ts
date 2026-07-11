@@ -221,8 +221,9 @@ class EvaluationPersistence implements AgencyPersistence {
     }
   }
 
-  async createRun(run: AgencyRun): Promise<void> {
+  async createRun(run: AgencyRun): Promise<string> {
     this.run = run
+    return run.id
   }
 
   async commitExecution(execution: ExecutionCommit): Promise<void> {
@@ -290,7 +291,11 @@ class EvaluationWeather implements WeatherProvider {
 
 class EvaluationNotifications implements NotificationProvider {
   async send(message: NotificationMessage): Promise<NotificationResult> {
-    return { notificationId: message.id, status: 'sent' }
+    return {
+      notificationId: message.id,
+      parcelId: message.parcelId,
+      status: 'sent',
+    }
   }
 }
 

@@ -167,6 +167,7 @@ export type NotificationMessage = {
 
 export type NotificationResult = {
   notificationId: string
+  parcelId: string
   status: 'sent' | 'failed'
 }
 

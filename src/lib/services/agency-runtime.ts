@@ -2,6 +2,7 @@ import {
   AgencyService,
   type AgencyDependencies,
 } from '@/lib/services/agency-service'
+import { createAgencyService } from '@/lib/services/agency-composition'
 
 export class AgencyRuntimeUnavailableError extends Error {}
 
@@ -17,9 +18,7 @@ export function configureAgencyRuntime(
 
 export function getAgencyRuntime(): AgencyService {
   if (!runtime) {
-    throw new AgencyRuntimeUnavailableError(
-      'Agency adapters have not been configured',
-    )
+    runtime = createAgencyService()
   }
   return runtime
 }
