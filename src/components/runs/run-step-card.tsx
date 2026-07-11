@@ -15,6 +15,7 @@ type RunStepCardProps = {
   costLabel: string
   evidenceLabel: string
   evidence: Evidence[]
+  status: string
   nested?: boolean
 }
 
@@ -28,6 +29,7 @@ export function RunStepCard({
   costLabel,
   evidenceLabel,
   evidence,
+  status,
   nested = false,
 }: RunStepCardProps) {
   return (
@@ -47,7 +49,10 @@ export function RunStepCard({
             <p className="mt-0.5 text-sm text-slate-500">{role}</p>
           </div>
         </div>
-        <div className="flex gap-4 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700">
+            {status}
+          </span>
           <span className="flex items-center gap-1">
             <Clock3 size={13} aria-hidden="true" /> {durationLabel}: {duration}
           </span>
