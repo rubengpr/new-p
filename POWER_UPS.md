@@ -1,4 +1,4 @@
-# Power-ups — Legends MVP
+# Power-ups — Almond
 
 ## Objetivo
 
@@ -8,14 +8,14 @@ La prioridad sigue siendo completar el flujo principal de la agencia agrícola. 
 
 ## Resumen de prioridades
 
-| Power-up | Encaje | Tiempo estimado | Riesgo | Prioridad |
-|---|---:|---:|---:|---:|
-| Wispr Flow | Alto | 5 min | Bajo | Inmediata |
-| ElevenLabs | Alto | 25–40 min | Bajo | Alta |
-| Linkup | Muy alto | 30–45 min | Medio | Alta |
-| Cloudflare | Alto | 20–35 min | Bajo | Alta |
-| Convex | Medio | 40–60 min | Alto | Después del MVP |
-| Dodo Payments | Bajo/medio | 30–45 min | Medio | Última |
+| Power-up      |     Encaje | Tiempo estimado | Riesgo |       Prioridad |
+| ------------- | ---------: | --------------: | -----: | --------------: |
+| Wispr Flow    |       Alto |           5 min |   Bajo |       Inmediata |
+| ElevenLabs    |       Alto |       25–40 min |   Bajo |            Alta |
+| Linkup        |   Muy alto |       30–45 min |  Medio |            Alta |
+| Cloudflare    |       Alto |       20–35 min |   Bajo |            Alta |
+| Convex        |      Medio |       40–60 min |   Alto | Después del MVP |
+| Dodo Payments | Bajo/medio |       30–45 min |  Medio |          Última |
 
 Objetivo prudente: completar Wispr Flow, ElevenLabs, Linkup y Cloudflare para conseguir 100 puntos adicionales. Convex y Dodo Payments solo se añaden cuando el flujo principal funciona de extremo a extremo.
 

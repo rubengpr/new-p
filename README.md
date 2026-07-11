@@ -1,4 +1,4 @@
-# Legends MVP
+# Almond
 
 Scaffolding base con Next.js 16, React 19, TypeScript, Tailwind CSS 4, Supabase y `next-intl`.
 

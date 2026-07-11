@@ -1,8 +1,8 @@
-# Legends MVP — Engineering Guidelines
+# Almond — Engineering Guidelines
 
 ## Product
 
-Legends MVP is a web application for an autonomous irrigation agency. It lets an agricultural technician register, access a shared demonstration farm, analyze the whole farm or a specific parcel, and receive a traceable irrigation recommendation by email.
+Almond is a web application for an autonomous irrigation agency. It lets an agricultural technician register, access a shared demonstration farm, analyze the whole farm or a specific parcel, and receive a traceable irrigation recommendation by email.
 
 The product has one core job: turn parcel and weather data into a safe, explainable irrigation decision and communicate the next action to the technician.
 
