@@ -1,0 +1,29 @@
+# Dependencies
+/node_modules
+/.pnpm-store
+
+# Next.js
+/.next
+/out
+
+# Tests
+/coverage
+
+# Environment variables
+.env*
+!.env.example
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Editors and operating systems
+.DS_Store
+*.swp
+
+# Logs
+*.log
+pnpm-debug.log*

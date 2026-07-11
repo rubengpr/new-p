@@ -1,0 +1,11 @@
+{
+  "Metadata": {
+    "title": "Legends MVP",
+    "description": "Base tècnica preparada per construir el producte."
+  },
+  "HomePage": {
+    "eyebrow": "Scaffolding completat",
+    "title": "La base de Legends MVP està preparada",
+    "description": "Next.js, internacionalització, Supabase, tests i les capes principals ja estan configurades per començar a construir el producte."
+  }
+}
