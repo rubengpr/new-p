@@ -1,4 +1,5 @@
 import type {
+  AgentName,
   AgencyRun,
   ExecutionCommit,
   ExistingAlert,
@@ -9,6 +10,21 @@ import type {
   TraceStep,
   WeatherForecast,
 } from '@/lib/irrigation/types'
+
+export type PlanningStep = {
+  agent: Exclude<AgentName, 'farm_manager'>
+  objective: string
+}
+
+export type PlanningProposal = {
+  steps: PlanningStep[]
+  summary: string
+}
+
+export interface PlanningProvider {
+  readonly source: string
+  plan(input: { request: string; sessionId: string }): Promise<PlanningProposal>
+}
 
 export type RunContextQuery = {
   userId: string

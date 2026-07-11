@@ -10,9 +10,14 @@ import type {
   Clock,
   IdGenerator,
   NotificationProvider,
+  PlanningProvider,
   WeatherProvider,
 } from '@/lib/irrigation/contracts'
-import { aggregateDecision } from '@/lib/irrigation/rules'
+import {
+  aggregateDecision,
+  assertSafeOperationalLanguage,
+} from '@/lib/irrigation/rules'
+import { createProvidedPlan } from '@/lib/irrigation/routing'
 import type {
   AgentName,
   AgencyExecution,
@@ -42,6 +47,7 @@ export type AgencyDependencies = {
   persistence: AgencyPersistence
   weather: WeatherProvider
   notifications: NotificationProvider
+  planning?: PlanningProvider
   clock?: Clock
   ids?: IdGenerator
 }
@@ -61,6 +67,7 @@ export class AgencyService {
   private readonly clock: Clock
   private readonly ids: IdGenerator
   private readonly manager: FarmManager
+  private readonly planning?: PlanningProvider
   private readonly parcelAnalyst = new ParcelAnalyst()
   private readonly weatherAnalyst: WeatherAnalyst
   private readonly irrigationSpecialist = new IrrigationSpecialist()
@@ -71,6 +78,7 @@ export class AgencyService {
     this.clock = dependencies.clock ?? systemClock
     this.ids = dependencies.ids ?? randomIds
     this.manager = new FarmManager(this.ids)
+    this.planning = dependencies.planning
     this.weatherAnalyst = new WeatherAnalyst(dependencies.weather)
     this.operations = new OperationsAgent(
       dependencies.persistence,
@@ -95,7 +103,8 @@ export class AgencyService {
 
     const startedAt = this.clock.now()
     let runId = this.ids.create()
-    const plan = this.manager.plan(input.request)
+    const planning = await this.plan(input.request, runId)
+    const plan = planning.plan
     const managerStepId = plan.steps[0].id
     let run: AgencyRun = {
       id: runId,
@@ -122,7 +131,12 @@ export class AgencyService {
         agent: 'farm_manager',
         parentStepId: null,
         input: { request: input.request, parcelId: input.parcelId },
-        output: { workflow: plan.workflow, plan: plan.steps },
+        output: {
+          workflow: plan.workflow,
+          plan: plan.steps,
+          planningSource: planning.source,
+          planningSummary: planning.summary,
+        },
         evidence: [],
         status: 'completed',
         startedAt: startedAt.toISOString(),
@@ -371,6 +385,31 @@ export class AgencyService {
 
   getRun(runId: string, userId: string) {
     return this.persistence.getExecutionForUser(runId, userId)
+  }
+
+  private async plan(request: string, sessionId: string) {
+    if (this.planning) {
+      try {
+        const proposal = await this.planning.plan({ request, sessionId })
+        assertSafeOperationalLanguage([
+          proposal.summary,
+          ...proposal.steps.map((step) => step.objective),
+        ])
+        return {
+          plan: createProvidedPlan(proposal.steps, this.ids),
+          source: this.planning.source,
+          summary: proposal.summary,
+        }
+      } catch {
+        // Provider planning is optional. Deterministic routing remains safe.
+      }
+    }
+
+    return {
+      plan: this.manager.plan(request),
+      source: 'deterministic_fallback',
+      summary: 'safe_deterministic_routing',
+    }
   }
 
   private async runStep<T>(input: {
