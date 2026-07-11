@@ -3,6 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { AppHeader } from '@/components/layout/app-header'
 import { PageShell } from '@/components/layout/page-shell'
 import { RunStepCard } from '@/components/runs/run-step-card'
+import { DecisionCard } from '@/components/runs/decision-card'
+import { AudioReportButton } from '@/components/runs/audio-report-button'
 import type { Locale } from '@/i18n/routing'
 
 type RunPageProps = {
@@ -17,10 +19,18 @@ const steps = [
   'operations',
 ] as const
 
+const decisions = [
+  { parcel: 'north', decision: 'regar', confidence: '96%' },
+  { parcel: 'south', decision: 'esperar', confidence: '91%' },
+  { parcel: 'east', decision: 'no_regar', confidence: '94%' },
+  { parcel: 'west', decision: 'escalar', confidence: '99%' },
+] as const
+
 export default async function RunPage({ params }: RunPageProps) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('RunDetail')
+  const dashboardT = await getTranslations('Dashboard')
 
   return (
     <>
@@ -76,6 +86,7 @@ export default async function RunPage({ params }: RunPageProps) {
                 durationLabel={t('trace.duration')}
                 costLabel={t('trace.cost')}
                 evidenceLabel={t('trace.evidence')}
+                status={t('trace.completed')}
                 evidence={[
                   {
                     label: t(`steps.${step}.evidenceOneLabel`),
@@ -92,7 +103,33 @@ export default async function RunPage({ params }: RunPageProps) {
           </div>
         </section>
 
-        <section className="mt-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mt-10">
+          <div className="mb-5">
+            <h2 className="text-xl font-semibold text-slate-950">
+              {t('decisions.title')}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              {t('decisions.description')}
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {decisions.map((item) => (
+              <DecisionCard
+                key={item.parcel}
+                parcel={dashboardT(`parcels.items.${item.parcel}.name`)}
+                decision={item.decision}
+                decisionLabel={t(`decisions.labels.${item.decision}`)}
+                explanation={t(`decisions.${item.parcel}.explanation`)}
+                nextStepLabel={t('decisions.nextStep')}
+                nextStep={t(`decisions.${item.parcel}.next`)}
+                confidenceLabel={t('decisions.confidence')}
+                confidence={item.confidence}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-3">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
               <MailCheck size={19} aria-hidden="true" />
@@ -104,11 +141,24 @@ export default async function RunPage({ params }: RunPageProps) {
               <p className="mt-1 text-sm text-slate-500">
                 {t('email.description')}
               </p>
+              <p className="mt-2 text-xs text-slate-400">
+                {t('email.recipient')}
+              </p>
             </div>
           </div>
-          <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
-            {t('email.status')}
-          </span>
+          <div className="flex flex-col items-start gap-3 sm:items-end">
+            <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+              {t('email.status')}
+            </span>
+            <AudioReportButton
+              report={t('summary.result')}
+              playLabel={t('audio.play')}
+              playingLabel={t('audio.playing')}
+              stopLabel={t('audio.stop')}
+              unsupportedLabel={t('audio.unsupported')}
+              locale={locale}
+            />
+          </div>
         </section>
       </PageShell>
     </>

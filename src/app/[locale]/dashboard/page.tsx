@@ -1,7 +1,8 @@
-import { ArrowRight, History, Play, ShieldCheck } from 'lucide-react'
+import { ArrowRight, History } from 'lucide-react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { AppHeader } from '@/components/layout/app-header'
 import { PageShell } from '@/components/layout/page-shell'
+import { AnalysisForm } from '@/components/dashboard/analysis-form'
 import { ParcelCard } from '@/components/parcels/parcel-card'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -31,38 +32,18 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
         description={t('description')}
       >
         <section className="grid gap-6 lg:grid-cols-[1fr_0.45fr]">
-          <div className="rounded-2xl bg-emerald-950 p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
-            <div className="flex items-center gap-2 text-sm font-semibold text-emerald-300">
-              <Play size={17} fill="currentColor" aria-hidden="true" />{' '}
-              {t('analysis.label')}
-            </div>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight">
-              {t('analysis.title')}
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-emerald-100/70">
-              {t('analysis.description')}
-            </p>
-            <textarea
-              name="request"
-              rows={3}
-              defaultValue={t('analysis.defaultRequest')}
-              className="mt-6 w-full resize-none rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm text-white outline-none transition placeholder:text-emerald-100/50 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-400/10"
-            />
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="flex items-center gap-2 text-xs text-emerald-100/60">
-                <ShieldCheck size={15} aria-hidden="true" />{' '}
-                {t('analysis.privacy')}
-              </p>
-              <Link
-                href="/runs/demo"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-300"
-              >
-                {t('analysis.submit')}{' '}
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <aside className="rounded-2xl border border-slate-200 bg-white p-6">
+          <AnalysisForm
+            label={t('analysis.label')}
+            title={t('analysis.title')}
+            description={t('analysis.description')}
+            defaultRequest={t('analysis.defaultRequest')}
+            privacy={t('analysis.privacy')}
+            submit={t('analysis.submit')}
+            submitting={t('analysis.submitting')}
+            requestRequired={t('analysis.requestRequired')}
+            error={t('analysis.error')}
+          />
+          <aside className="rounded-3xl border border-slate-200 bg-white p-6">
             <p className="text-sm font-medium text-slate-500">
               {t('summary.label')}
             </p>
@@ -106,6 +87,7 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
                 rain={parcel.rain}
                 rainLabel={t('parcels.rain')}
                 updated={t('parcels.readingAge')}
+                updatedLabel={t('parcels.lastReading')}
               />
             ))}
           </div>
@@ -135,6 +117,9 @@ export default async function DashboardPage({ params }: DashboardPageProps) {
               </p>
               <p className="mt-1 text-xs text-slate-500">
                 {t('recent.itemMeta')}
+              </p>
+              <p className="mt-2 text-xs font-semibold text-amber-700">
+                {t('recent.itemStatus')}
               </p>
             </div>
             <ArrowRight

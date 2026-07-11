@@ -1,16 +1,25 @@
 {
   "Metadata": {
-    "title": "Legends — Decisions de reg traçables",
+    "title": "Almond — Decisions de reg traçables",
     "description": "Analitza una explotació compartida i rep recomanacions de reg segures i explicables."
   },
   "Navigation": {
-    "brand": "Legends",
+    "brand": "Almond",
     "farm": "Explotació",
-    "account": "Compte"
+    "evaluations": "Avaluacions",
+    "account": "Sortir"
+  },
+  "Common": {
+    "loading": "Carregant dades…",
+    "retry": "Tornar-ho a provar",
+    "emptyTitle": "Encara no hi ha dades",
+    "emptyDescription": "Els resultats apareixeran aquí quan estiguin disponibles.",
+    "genericError": "No hem pogut carregar la informació. Torna-ho a provar."
   },
   "Auth": {
-    "brand": "Legends",
-    "sharedFarmNotice": "Decisions de reg clares per a una explotació compartida de demostració.",
+    "brand": "Almond",
+    "sharedFarmNotice": "Una sola explotació compartida. Cada recomanació, explicada i traçable.",
+    "emailReportNotice": "L'informe s'enviarà al correu utilitzat per accedir. Només el farem servir per a l'execució que sol·licitis.",
     "fields": {
       "name": "Nom",
       "namePlaceholder": "El teu nom",
@@ -19,32 +28,45 @@
       "password": "Contrasenya",
       "passwordPlaceholder": "Mínim 8 caràcters"
     },
+    "validation": {
+      "nameRequired": "Introdueix el teu nom.",
+      "emailRequired": "Introdueix el teu correu.",
+      "emailInvalid": "Introdueix un correu vàlid.",
+      "passwordRequired": "Introdueix la contrasenya.",
+      "passwordLength": "La contrasenya ha de tenir almenys 8 caràcters.",
+      "generic": "No hem pogut completar l'accés. Revisa les dades i torna-ho a provar."
+    },
     "login": {
-      "title": "Accedeix a la teva explotació",
-      "description": "Consulta les parcel·les i continua les teves anàlisis de reg.",
+      "title": "Accedeix a Almond",
+      "description": "Entra a l'explotació compartida i continua les anàlisis de reg.",
       "submit": "Entrar",
+      "submitting": "Accedint…",
       "alternateLabel": "Encara no tens compte?",
       "alternateAction": "Crear compte"
     },
     "signup": {
       "title": "Crea el teu compte de tècnic",
-      "description": "En registrar-te accediràs a l'explotació compartida de demostració.",
+      "description": "En registrar-te accediràs automàticament a l'explotació compartida de demostració.",
       "submit": "Crear compte i continuar",
+      "submitting": "Creant el compte…",
       "alternateLabel": "Ja tens compte?",
       "alternateAction": "Iniciar sessió"
     }
   },
   "Dashboard": {
     "eyebrow": "Explotació compartida",
-    "title": "Finca demostració Legends",
+    "title": "Finca demostració Almond",
     "description": "Revisa les lectures actuals i demana a l'agència una recomanació de reg traçable.",
     "analysis": {
       "label": "Nova execució",
       "title": "Què necessita l'explotació avui?",
       "description": "L'agència prepararà un pla, reunirà evidències i registrarà una recomanació. No controla vàlvules ni maquinària.",
       "defaultRequest": "Analitza totes les parcel·les i resol el reg d'avui.",
-      "privacy": "El correu s'utilitzarà només per comunicar aquesta execució.",
-      "submit": "Analitzar explotació"
+      "privacy": "L'informe s'enviarà al correu del teu compte només per a aquesta execució.",
+      "submit": "Analitzar explotació",
+      "submitting": "Preparant l'anàlisi…",
+      "requestRequired": "Descriu què vols analitzar.",
+      "error": "No s'ha pogut iniciar l'anàlisi. Torna-ho a provar."
     },
     "summary": {
       "label": "Estat de la finca",
@@ -56,13 +78,14 @@
       "description": "Lectures disponibles per a la pròxima anàlisi.",
       "updated": "Actualitzat fa 10 min",
       "moisture": "Humitat",
-      "rain": "Pluja",
-      "readingAge": "Última lectura fa 10 min",
+      "rain": "Pluja prevista",
+      "lastReading": "Última lectura",
+      "readingAge": "Fa 10 min",
       "items": {
         "north": {
           "name": "Parcel·la Nord",
           "crop": "Tomàquet",
-          "status": "Atenció"
+          "status": "Dèficit"
         },
         "south": {
           "name": "Parcel·la Sud",
@@ -82,10 +105,11 @@
       }
     },
     "recent": {
-      "title": "Actuacions recents",
+      "title": "Accions recents",
       "description": "Recomanacions registrades per l'agència.",
       "itemTitle": "Anàlisi completa de l'explotació",
-      "itemMeta": "Completat · 4 parcel·les · fa 18 min"
+      "itemMeta": "Completat · 4 parcel·les · fa 18 min",
+      "itemStatus": "3 decisions · 1 escalat"
     }
   },
   "RunDetail": {
@@ -101,10 +125,11 @@
     },
     "trace": {
       "title": "Arbre d'agents",
-      "description": "Cada pas conserva el resultat i les evidències utilitzades.",
-      "duration": "Durada",
+      "description": "Cada pas conserva l'estat, el resultat i les evidències.",
+      "duration": "Latència",
       "cost": "Cost",
-      "evidence": "Evidències"
+      "evidence": "Evidència",
+      "completed": "Completat"
     },
     "steps": {
       "manager": {
@@ -144,7 +169,7 @@
         "agent": "Irrigation Specialist",
         "role": "Proposta de decisió",
         "result": "Va preparar una recomanació explicada per a cada parcel·la i va escalar el sensor anòmal.",
-        "duration": "2,0 s",
+        "duration": "2 s",
         "cost": "0,005 €",
         "evidenceOneLabel": "Decisions",
         "evidenceOneValue": "4",
@@ -154,7 +179,7 @@
       "operations": {
         "agent": "Operations Agent",
         "role": "Registre i comunicació",
-        "result": "Va registrar les recomanacions i va preparar la comunicació sol·licitada pel tècnic.",
+        "result": "Va registrar les recomanacions i va enviar l'informe sol·licitat pel tècnic.",
         "duration": "1,3 s",
         "cost": "0,002 €",
         "evidenceOneLabel": "Registres",
@@ -163,10 +188,79 @@
         "evidenceTwoValue": "Enviada"
       }
     },
+    "decisions": {
+      "title": "Decisions per parcel·la",
+      "description": "Resultat, explicació i pas següent de cada parcel·la.",
+      "confidence": "Confiança",
+      "nextStep": "Pas següent",
+      "labels": {
+        "regar": "Regar",
+        "esperar": "Esperar",
+        "no_regar": "No regar",
+        "escalar": "Escalat"
+      },
+      "north": {
+        "explanation": "La humitat està per sota del mínim i no es preveu pluja.",
+        "next": "Registrar la recomanació de reg i revisar la pròxima lectura."
+      },
+      "south": {
+        "explanation": "La humitat és baixa, però s'esperen 12 mm de pluja en sis hores.",
+        "next": "Esperar la pluja i revisar després de l'episodi."
+      },
+      "east": {
+        "explanation": "La humitat es manté dins del rang saludable.",
+        "next": "Mantenir el seguiment habitual."
+      },
+      "west": {
+        "explanation": "La humitat va caure 29 punts en deu minuts; el sensor pot ser incoherent.",
+        "next": "Inspeccionar el sensor abans de prendre una decisió de reg."
+      }
+    },
     "email": {
-      "title": "Recomanació comunicada",
-      "description": "El resum inclou parcel·les, evidències, decisions i passos següents.",
-      "status": "Correu enviat"
+      "title": "Informe enviat",
+      "description": "Inclou parcel·les, evidències, decisions i passos següents.",
+      "status": "Correu enviat",
+      "recipient": "Enviat al correu del compte"
+    },
+    "audio": {
+      "play": "Escoltar l'informe",
+      "playing": "Reproduint l'informe",
+      "stop": "Aturar l'informe",
+      "unsupported": "La reproducció de veu no està disponible en aquest navegador."
     }
+  },
+  "Evaluations": {
+    "eyebrow": "Qualitat de l'agència",
+    "title": "Avaluacions",
+    "description": "Comprova que les regles crítiques continuen produint el resultat esperat.",
+    "summary": {
+      "passed": "Casos aprovats",
+      "success": "Percentatge d'èxit",
+      "version": "Versió avaluada",
+      "threshold": "Llindar mínim: 85%"
+    },
+    "table": {
+      "case": "Cas",
+      "expected": "Esperat",
+      "observed": "Observat",
+      "result": "Resultat",
+      "passed": "Aprovat",
+      "failed": "Fallit"
+    },
+    "decisions": {
+      "regar": "Regar",
+      "esperar": "Esperar",
+      "no_regar": "No regar",
+      "escalar": "Escalar"
+    },
+    "cases": {
+      "deficit": "Dèficit clar",
+      "rain": "Dèficit amb pluja pròxima",
+      "healthy": "Humitat saludable",
+      "anomaly": "Salt impossible del sensor",
+      "missing": "Dades incompletes",
+      "summary": "Petició de resum"
+    },
+    "noSpecialists": "Sense especialistes innecessaris"
   }
 }
