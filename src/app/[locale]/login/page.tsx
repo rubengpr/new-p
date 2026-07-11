@@ -18,16 +18,27 @@ export default async function LoginPage({ params }: LoginPageProps) {
       title={t('login.title')}
       description={t('login.description')}
       notice={t('sharedFarmNotice')}
+      emailNotice={t('emailReportNotice')}
       alternateLabel={t('login.alternateLabel')}
       alternateAction={t('login.alternateAction')}
       alternateHref="/signup"
     >
       <AuthForm
+        mode="login"
         emailLabel={t('fields.email')}
         emailPlaceholder={t('fields.emailPlaceholder')}
         passwordLabel={t('fields.password')}
         passwordPlaceholder={t('fields.passwordPlaceholder')}
         submitLabel={t('login.submit')}
+        submittingLabel={t('login.submitting')}
+        validation={{
+          nameRequired: t('validation.nameRequired'),
+          emailRequired: t('validation.emailRequired'),
+          emailInvalid: t('validation.emailInvalid'),
+          passwordRequired: t('validation.passwordRequired'),
+          passwordLength: t('validation.passwordLength'),
+          generic: t('validation.generic'),
+        }}
       />
     </AuthCard>
   )

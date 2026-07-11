@@ -1,6 +1,7 @@
 import { Sprout } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { SignOutButton } from '@/components/auth/sign-out-button'
 
 export async function AppHeader() {
   const t = await getTranslations('Navigation')
@@ -25,11 +26,12 @@ export async function AppHeader() {
             {t('farm')}
           </Link>
           <Link
-            href="/login"
-            className="rounded-lg border border-slate-200 px-3 py-2 transition hover:border-slate-300 hover:text-slate-950"
+            href="/evaluations"
+            className="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-slate-950"
           >
-            {t('account')}
+            {t('evaluations')}
           </Link>
+          <SignOutButton label={t('account')} />
         </nav>
       </div>
     </header>

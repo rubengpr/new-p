@@ -10,6 +10,7 @@ type ParcelCardProps = {
   rain: string
   rainLabel: string
   updated: string
+  updatedLabel: string
 }
 
 const statusClasses = {
@@ -29,6 +30,7 @@ export function ParcelCard({
   rain,
   rainLabel,
   updated,
+  updatedLabel,
 }: ParcelCardProps) {
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/5">
@@ -59,7 +61,9 @@ export function ParcelCard({
           <dd className="mt-2 text-xl font-semibold text-slate-950">{rain}</dd>
         </div>
       </dl>
-      <p className="mt-4 text-xs text-slate-400">{updated}</p>
+      <p className="mt-4 text-xs text-slate-400">
+        {updatedLabel}: <span className="text-slate-600">{updated}</span>
+      </p>
     </article>
   )
 }

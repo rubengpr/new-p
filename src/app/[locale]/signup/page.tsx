@@ -18,11 +18,13 @@ export default async function SignupPage({ params }: SignupPageProps) {
       title={t('signup.title')}
       description={t('signup.description')}
       notice={t('sharedFarmNotice')}
+      emailNotice={t('emailReportNotice')}
       alternateLabel={t('signup.alternateLabel')}
       alternateAction={t('signup.alternateAction')}
       alternateHref="/login"
     >
       <AuthForm
+        mode="signup"
         nameLabel={t('fields.name')}
         namePlaceholder={t('fields.namePlaceholder')}
         emailLabel={t('fields.email')}
@@ -30,6 +32,15 @@ export default async function SignupPage({ params }: SignupPageProps) {
         passwordLabel={t('fields.password')}
         passwordPlaceholder={t('fields.passwordPlaceholder')}
         submitLabel={t('signup.submit')}
+        submittingLabel={t('signup.submitting')}
+        validation={{
+          nameRequired: t('validation.nameRequired'),
+          emailRequired: t('validation.emailRequired'),
+          emailInvalid: t('validation.emailInvalid'),
+          passwordRequired: t('validation.passwordRequired'),
+          passwordLength: t('validation.passwordLength'),
+          generic: t('validation.generic'),
+        }}
       />
     </AuthCard>
   )
