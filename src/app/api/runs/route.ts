@@ -2,10 +2,7 @@ import { NextResponse } from 'next/server'
 import { getAuthenticatedUser } from '@/app/api/runs/auth'
 import { validateCreateRun } from '@/app/api/runs/validation'
 import { RunContextNotFoundError } from '@/lib/services/agency-service'
-import {
-  AgencyRuntimeUnavailableError,
-  getAgencyRuntime,
-} from '@/lib/services/agency-runtime'
+import { getAgencyRuntime } from '@/lib/services/agency-runtime'
 
 export async function POST(request: Request) {
   let user
@@ -45,12 +42,6 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof RunContextNotFoundError) {
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
-    }
-    if (error instanceof AgencyRuntimeUnavailableError) {
-      return NextResponse.json(
-        { error: 'Service unavailable' },
-        { status: 503 },
-      )
     }
     return NextResponse.json(
       { error: 'Internal server error' },

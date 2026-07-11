@@ -1,10 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getAuthenticatedUser } from '@/app/api/runs/auth'
 import { validateRunId } from '@/app/api/runs/validation'
-import {
-  AgencyRuntimeUnavailableError,
-  getAgencyRuntime,
-} from '@/lib/services/agency-runtime'
+import { getAgencyRuntime } from '@/lib/services/agency-runtime'
 
 export async function GET(
   _request: Request,
@@ -35,13 +32,7 @@ export async function GET(
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
     return NextResponse.json({ success: true, data: run }, { status: 200 })
-  } catch (error) {
-    if (error instanceof AgencyRuntimeUnavailableError) {
-      return NextResponse.json(
-        { error: 'Service unavailable' },
-        { status: 503 },
-      )
-    }
+  } catch {
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 },
