@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { FarmManager } from '@/lib/irrigation/agents'
-import { classifyWorkflow, createPlan } from '@/lib/irrigation/routing'
+import {
+  classifyWorkflow,
+  createPlan,
+  createProvidedPlan,
+} from '@/lib/irrigation/routing'
 
 const ids = {
   count: 0,
@@ -38,5 +42,29 @@ describe('Farm Manager routing and review', () => {
         summaryAvailable: false,
       }),
     ).toMatchObject({ status: 'insufficient' })
+  })
+
+  it('accepts only the three safe provider routes', () => {
+    const plan = createProvidedPlan(
+      [
+        { agent: 'parcel_analyst', objective: 'Inspect sensor' },
+        { agent: 'irrigation_specialist', objective: 'Apply safeguards' },
+        { agent: 'operations_agent', objective: 'Record recommendation' },
+      ],
+      ids,
+    )
+    expect(plan.workflow).toBe('sensor_diagnosis')
+    expect(plan.steps.map((step) => step.agent)).toEqual([
+      'farm_manager',
+      'parcel_analyst',
+      'irrigation_specialist',
+      'operations_agent',
+    ])
+    expect(() =>
+      createProvidedPlan(
+        [{ agent: 'weather_analyst', objective: 'Weather only' }],
+        ids,
+      ),
+    ).toThrow('Invalid planning route')
   })
 })

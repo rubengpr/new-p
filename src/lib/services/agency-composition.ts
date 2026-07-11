@@ -14,6 +14,7 @@ import {
   IntegrationUnavailableError,
 } from '@/lib/integrations/errors'
 import { searchOfficialWeather } from '@/lib/integrations/linkup/client'
+import { HermesPlanningProvider } from '@/lib/integrations/hermes/service'
 import { createEmailProvider } from '@/lib/integrations/resend/client'
 import { buildNotificationEmail } from '@/lib/integrations/resend/report'
 import { AgencyService } from '@/lib/services/agency-service'
@@ -125,5 +126,6 @@ export function createAgencyService(): AgencyService {
     persistence: new SupabaseAgencyPersistence(),
     weather: new LinkupWeatherProvider(),
     notifications: new ResendNotificationProvider(),
+    planning: new HermesPlanningProvider(),
   })
 }

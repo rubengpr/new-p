@@ -5,6 +5,7 @@ import type {
   Workflow,
 } from '@/lib/irrigation/types'
 import type { IdGenerator } from '@/lib/irrigation/contracts'
+import type { PlanningStep } from '@/lib/irrigation/contracts'
 
 function normalizeRequest(request: string): string {
   return request
@@ -78,4 +79,44 @@ export function createPlan(request: string, ids: IdGenerator): AgencyPlan {
   ]
 
   return { workflow, steps }
+}
+
+function matchesRoute(steps: PlanningStep[], workflow: Workflow): boolean {
+  const expected = ROUTES[workflow]
+  return (
+    steps.length === expected.length &&
+    steps.every((step, index) => step.agent === expected[index])
+  )
+}
+
+export function createProvidedPlan(
+  proposedSteps: PlanningStep[],
+  ids: IdGenerator,
+): AgencyPlan {
+  const workflow = (Object.keys(ROUTES) as Workflow[]).find((candidate) =>
+    matchesRoute(proposedSteps, candidate),
+  )
+
+  if (!workflow) {
+    throw new Error('Invalid planning route')
+  }
+
+  const managerId = ids.create()
+  return {
+    workflow,
+    steps: [
+      {
+        id: managerId,
+        agent: 'farm_manager',
+        objective: OBJECTIVES.farm_manager,
+        parentPlanStepId: null,
+      },
+      ...proposedSteps.map((step) => ({
+        id: ids.create(),
+        agent: step.agent,
+        objective: step.objective,
+        parentPlanStepId: managerId,
+      })),
+    ],
+  }
 }

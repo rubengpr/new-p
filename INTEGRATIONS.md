@@ -7,6 +7,9 @@ Todas las integraciones usan `fetch` nativo, se ejecutan en servidor y son opcio
 | Variable                         | Uso                                           | Exposición         |
 | -------------------------------- | --------------------------------------------- | ------------------ |
 | `APP_URL`                        | Origen canónico del enlace privado a la traza | Servidor           |
+| `HERMES_API_URL`                 | API HTTP del Farm Manager de Hermes           | Servidor           |
+| `HERMES_API_KEY`                 | Bearer token del API Server de Hermes         | Secreto servidor   |
+| `HERMES_MODEL`                   | Perfil/modelo; `hermes-agent` por defecto     | Servidor           |
 | `RESEND_API_KEY`                 | Envío del informe por Resend                  | Secreto servidor   |
 | `EMAIL_FROM`                     | Remitente verificado de Resend                | Servidor           |
 | `LINKUP_API_KEY`                 | Búsqueda de fuentes meteorológicas oficiales  | Secreto servidor   |
@@ -17,6 +20,14 @@ Todas las integraciones usan `fetch` nativo, se ejecutan en servidor y son opcio
 | `TURNSTILE_SECRET_KEY`           | Validación Siteverify                         | Secreto servidor   |
 | `TURNSTILE_EXPECTED_HOSTNAME`    | Host permitido en producción                  | Servidor           |
 | `TURNSTILE_EXPECTED_ACTION`      | Acción esperada; por defecto `signup`         | Servidor           |
+
+## Hermes — planificación dentro de `POST /api/runs`
+
+Hermes implementa `PlanningProvider` y actúa como Farm Manager durante la creación normal de una ejecución. `POST /api/runs` autentica al técnico y pasa la petición a `AgencyService`; el servicio solicita a Hermes una de las tres rutas seguras admitidas, valida la secuencia y persiste el plan en la ejecución y en la traza del manager.
+
+No existe un endpoint separado `/api/plans`. Si Hermes no está configurado, agota el timeout, devuelve JSON inválido o propone una secuencia no permitida, `AgencyService` usa inmediatamente el routing determinista. Hermes no decide el riego, no accede a Supabase o Resend y no puede sobreescribir las salvaguardas agrícolas.
+
+Demo: crea una ejecución con `POST /api/runs`, abre el primer paso `farm_manager` y muestra `planningSource: "hermes"`. Detén Hermes o retira sus credenciales, repite la misma petición y muestra `planningSource: "deterministic_fallback"` con una ejecución válida.
 
 ## Email — envío automático y `POST /api/notifications`
 
